@@ -1,0 +1,195 @@
+/* 룩 08 사이버펑크/글리치 — CRT형. 겉모습만 바꾼다(app.js·data는 그대로). */
+:root{
+  color-scheme:dark;
+  --bg:#000; --card:transparent; --ink:#fff; --text:#e5e5e5; --sub:#8a8a8a;
+  --line:#333; --edge:#8a8a8a;
+  --accent:#FCEE0A; --cyan:#00D9FF;
+  --g-red:#FF4757; --g-cyan:#00D9FF;
+  /* 편성 격자 단계: h1~h3은 흰 글자, h4~h5는 검정 글자(아래에서 덮는다) */
+  --h0:transparent; --h1:#1f1d00; --h2:#3a3600; --h3:#5c5600; --h4:#b3a900; --h5:#FCEE0A;
+  --mono:"Geist Pixel","Courier New","D2Coding","Noto Sans Mono CJK KR","Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",monospace;
+  /* T-05-010 해치: 줄 1px, 간격 6px */
+  --hatch:repeating-linear-gradient(45deg,transparent,transparent 6px,currentColor 6px,currentColor 7px);
+  /* T-05-012 점선: 주기 16px, on 12 / off 4 */
+  --dash-x:repeating-linear-gradient(90deg,var(--edge),var(--edge) 12px,transparent 12px,transparent 16px);
+  --dash-y:repeating-linear-gradient(0deg,var(--edge),var(--edge) 12px,transparent 12px,transparent 16px);
+  --scan:repeating-linear-gradient(0deg,transparent 0,transparent 2px,rgba(0,0,0,var(--scan-a,.1)) 2px,rgba(0,0,0,var(--scan-a,.1)) 4px);
+}
+*{box-sizing:border-box;border-radius:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 var(--mono);word-break:keep-all}
+/* 스캔라인: 별도 층, 본문·표 위는 α .1 */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:var(--scan)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* 머리띠 = CRT 패널 (스캔라인 α .3) */
+.top{position:relative;background:#000;color:var(--ink);padding:28px 0 22px;border-bottom:1px solid var(--accent)}
+.top::after{content:"";position:absolute;inset:0;pointer-events:none;--scan-a:.3;background:var(--scan)}
+.eyebrow{margin:0 0 6px;font-size:13px;color:var(--accent);letter-spacing:.04em}
+h1,h2,h3,h4{color:var(--ink);font-weight:700}
+h1{margin:0 0 8px;font-size:30px;line-height:1.25;
+  /* T-02-013 RGB 색수차 글리치 (text-shadow 변형) */
+  text-shadow:2px 0 rgba(255,71,87,.35),-2px 0 rgba(0,217,255,.35);
+  animation:glitch-a 6s steps(1,end) infinite}
+.lead{margin:0;max-width:780px;color:var(--text)}
+.lead b{color:var(--accent)}
+.basis{margin:12px 0 0;font-size:13px;color:var(--sub)}
+
+.tabs{background:#000;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.tabrow{display:flex;gap:0;overflow-x:auto}
+.tabs button{appearance:none;border:0;border-right:1px solid var(--line);background:none;padding:13px 14px;font:inherit;font-weight:700;color:var(--sub);cursor:pointer;white-space:nowrap}
+.tabs button:first-child{border-left:1px solid var(--line)}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--accent);color:#000}
+.tabs button:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+main{padding-top:24px;padding-bottom:40px}
+h2{margin:0 0 6px;font-size:21px;
+  /* T-02-013 */
+  text-shadow:1px 0 rgba(255,71,87,.2),-1px 0 rgba(0,217,255,.2);
+  animation:glitch-b 8s steps(1,end) infinite}
+h2::before{content:"> ";color:var(--accent);text-shadow:none}
+h3{margin:26px 0 8px;font-size:16px}
+h3::before{content:"# ";color:var(--cyan)}
+.desc{margin:0 0 16px;color:var(--text);max-width:860px}
+.desc b{color:var(--accent)}
+
+.form{background:none;border:1px solid var(--line);padding:16px;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end}
+.row+.row,.box{margin-top:12px}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--sub);min-width:150px}
+.fld.grow{flex:1;min-width:240px}
+select,input[type=text],input:not([type]),input[type=date],input[type=time]{font:inherit;color:var(--ink);padding:7px 9px;border:1px solid var(--edge);background:#000;min-height:36px}
+select:hover,input:hover{border-color:var(--accent)}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
+.radio,.chk{display:inline-flex;gap:6px;align-items:center;font-size:14px;cursor:pointer;color:var(--text)}
+/* T-05-012 주기 지정 점선 (위 변만) */
+.box{padding-top:12px;background:var(--dash-x) 0 0/100% 1px no-repeat}
+.hint{margin:8px 0;font-size:13px;color:var(--sub)}
+.dayrow{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:8px}
+.daycell{border:1px solid var(--line);padding:8px;background:none;font-size:13px;color:var(--text)}
+.daycell.off{opacity:.55}
+.daycell b{display:flex;gap:6px;align-items:center;margin-bottom:6px;font-size:14px;color:var(--ink)}
+.daycell input[type=time]{width:100%;padding:4px 6px;min-height:30px;margin-top:3px;font-size:13px}
+.shiftrow{display:flex;gap:10px;align-items:center;margin:6px 0;font-size:14px;flex-wrap:wrap}
+.shiftrow .tok{display:inline-block;min-width:34px;text-align:center;font-weight:700;padding:3px 8px;background:var(--accent);color:#000}
+
+.calstrip{display:grid;grid-template-columns:repeat(31,1fr);gap:3px;margin:4px 0 16px}
+.calstrip .d{border:1px solid var(--line);background:none;text-align:center;padding:4px 0 5px;font-size:11px;line-height:1.25;color:var(--sub)}
+.calstrip .d b{display:block;font-size:13px;color:var(--ink)}
+.calstrip .d.on{background:#1f1d00;border-color:var(--accent);color:var(--text)}
+.calstrip .d.on b{color:var(--accent)}
+/* T-05-010 해치: 수업 없는 날 */
+.calstrip .d.hol{border-color:var(--edge);background-image:repeating-linear-gradient(45deg,transparent,transparent 6px,#3a3a3a 6px,#3a3a3a 7px)}
+.calstrip .d.we b{color:var(--cyan)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:14px}
+.card{background:none;border:1px solid var(--line);border-left:3px solid var(--accent);padding:12px 14px}
+.card .k{font-size:12.5px;color:var(--sub)}
+.card .v{font-size:23px;font-weight:700;line-height:1.3;color:var(--ink)}
+.card .s{font-size:12.5px;color:var(--sub)}
+
+.tablewrap{background:none;border:1px solid var(--line);overflow-x:auto}
+table.grid{border-collapse:collapse;width:100%;font-size:14px}
+.grid th,.grid td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.grid th{font-size:12.5px;color:var(--accent);font-weight:700;background:none;white-space:nowrap;border-bottom-color:var(--edge)}
+.grid tr:last-child td{border-bottom:0}
+.grid tbody tr:hover td{background:#0d0d0d}
+.grid td.num,.grid th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid td.strong{font-weight:700;color:var(--accent)}
+.grid td b{color:var(--ink)}
+.nm{font-weight:700;color:var(--ink)}
+.meta{font-size:12.5px;color:var(--sub)}
+.badge{display:inline-block;font-size:11.5px;line-height:1.5;padding:0 6px;border:1px solid var(--edge);background:none;color:var(--text);margin:2px 4px 0 0;white-space:nowrap}
+.badge.w{border-color:var(--accent);color:var(--accent)}
+.badge.g{border-color:var(--cyan);color:var(--cyan)}
+/* T-05-010 해치: 막대의 안 찬 부분 */
+.bar{display:inline-block;width:74px;height:9px;border:1px solid var(--edge);color:#5a5a5a;background-image:var(--hatch);vertical-align:middle;margin-right:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.dates{font-size:12px;color:var(--sub);margin-top:3px}
+.note{font-size:13px;color:var(--sub);margin:10px 2px}
+
+.pair{background:none;border:1px solid var(--line);border-left:3px solid var(--cyan);padding:12px 14px;margin-bottom:10px}
+.pair h4{margin:0 0 2px;font-size:15px}
+.pair ul{margin:8px 0 0;padding:0;list-style:none}
+/* T-05-012 */
+.pair li{display:flex;flex-wrap:wrap;gap:4px 14px;padding:7px 0;font-size:14px;background:var(--dash-x) 0 0/100% 1px no-repeat}
+.pair li b{color:var(--ink)}
+.pair li span.t{min-width:120px;font-variant-numeric:tabular-nums;color:var(--accent)}
+.pair li span.r{margin-left:auto;color:var(--sub);font-size:13px}
+/* T-05-012 네 변 */
+.empty{padding:22px;text-align:center;color:var(--text);
+  background-image:var(--dash-y),var(--dash-x),var(--dash-y),var(--dash-x);
+  background-size:1px 100%,100% 1px,1px 100%,100% 1px;
+  background-position:0 0,0 0,100% 0,0 100%;background-repeat:no-repeat}
+.empty b{color:var(--accent)}
+
+/* 열두 달 띠: 꺼진 달은 해치(T-05-010) */
+.strip{display:inline-grid;grid-template-columns:repeat(12,17px);gap:2px;vertical-align:middle}
+.strip i{position:relative;display:block;height:17px;border:1px solid #444;font-style:normal;font-size:9px;line-height:15px;text-align:center;color:var(--sub)}
+.strip i:not(.on)::before{content:"";position:absolute;inset:0;color:#3a3a3a;background-image:var(--hatch)}
+.strip i.on{background:var(--accent);border-color:var(--accent);color:#000;font-weight:700}
+
+.btn{position:relative;display:inline-block;padding:7px 12px;background:var(--accent);color:#000;text-decoration:none;font-size:13.5px;font-weight:700;white-space:nowrap;border:1px solid var(--accent)}
+.btn::after{content:"";position:absolute;inset:0;pointer-events:none;--scan-a:.12;background:var(--scan)}
+.btn:hover{background:#DAFF01;border-color:#DAFF01}
+.btn.ghost{background:none;color:var(--cyan);border-color:var(--cyan)}
+.btn.ghost:hover{background:#00222a}
+.btn.sm{padding:4px 9px;font-size:12.5px}
+
+.heatpair{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px}
+.heat{background:none;border:1px solid var(--line);padding:12px}
+.heat h4{margin:0 0 8px;font-size:15px}
+.heat table{border-collapse:separate;border-spacing:3px;width:100%;font-size:13px}
+.heat th{font-weight:700;color:var(--sub);font-size:12px;padding:2px}
+.heat td{text-align:center;height:27px;font-variant-numeric:tabular-nums;font-weight:700;cursor:pointer;border:2px solid transparent}
+/* app.js가 넣는 인라인 글자색(밝은 화면 기준)을 순흑 바탕에 맞게 덮는다 */
+.heat td[style*="--h4"],.heat td[style*="--h5"]{color:#000 !important}
+/* T-05-010 해치: 반이 없는 칸 */
+.heat td.z{color:var(--sub) !important;cursor:default;background-image:repeating-linear-gradient(45deg,transparent,transparent 6px,#3a3a3a 6px,#3a3a3a 7px) !important}
+.heat td.only{border-color:var(--cyan)}
+.heat td.sel{outline:2px solid #fff;outline-offset:1px}
+.legend{font-size:12.5px;color:var(--sub);margin-top:8px}
+.legend span{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin:0 3px 0 10px}
+.legend span[style*="d9480f"]{border-color:var(--cyan) !important;background:none !important}
+
+.rules{padding-left:28px;max-width:880px}
+.rules li{margin:6px 0}
+.rules li::marker{color:var(--accent)}
+code{background:none;border:1px solid var(--line);color:var(--cyan);padding:0 5px;font:inherit;font-size:13px}
+a{color:var(--cyan)}
+.foot{border-top:1px solid var(--line);background:#000;padding:18px 0 28px;font-size:13px;color:var(--sub)}
+.foot p{margin:6px 0;max-width:920px}
+.foot b{color:var(--accent);margin-right:6px}
+.small{font-size:12px}
+
+/* T-02-013: 주기의 88%는 정지, 88→93%만 격발. 위계마다 주기를 달리해 동기화를 깬다 */
+@keyframes glitch-a{
+  0%,87.9%,93%,100%{text-shadow:2px 0 rgba(255,71,87,.35),-2px 0 rgba(0,217,255,.35);transform:none}
+  88%{text-shadow:5px 0 rgba(255,71,87,.8),-5px 0 rgba(0,217,255,.8),0 2px rgba(199,163,255,.3);transform:translate(-2px,0) skewX(.8deg)}
+  90%{text-shadow:-4px 0 rgba(255,71,87,.7),4px 0 rgba(0,217,255,.7),0 2px rgba(199,163,255,.3);transform:translate(3px,0) skewX(-.6deg)}
+  92%{text-shadow:3px 0 rgba(255,71,87,.6),-3px 0 rgba(0,217,255,.6);transform:translate(-1px,0)}
+}
+@keyframes glitch-b{
+  0%,87.9%,93%,100%{text-shadow:1px 0 rgba(255,71,87,.2),-1px 0 rgba(0,217,255,.2);transform:none}
+  88%{text-shadow:4px 0 rgba(255,71,87,.7),-4px 0 rgba(0,217,255,.7),0 2px rgba(199,163,255,.3);transform:translate(2px,0) skewX(-.5deg)}
+  91%{text-shadow:-3px 0 rgba(255,71,87,.6),3px 0 rgba(0,217,255,.6);transform:translate(-1px,0) skewX(.5deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  h1,h2{animation:none}
+  *{transition:none !important}
+}
+
+@media (max-width:820px){
+  h1{font-size:23px}
+  .dayrow{grid-template-columns:repeat(2,1fr)}
+  .calstrip{grid-template-columns:repeat(11,1fr)}
+  .fld{min-width:calc(50% - 8px)}
+  .grid{font-size:13px}
+}
+
+/* 기획서 그림 캡처용: 주소 뒤 &bare=1 */
+.bare .top,.bare .foot,.bare .desc{display:none}
+.bare .tabs{position:static}
+.bare main{padding-top:14px}
+.bare h1,.bare h2{animation:none}
