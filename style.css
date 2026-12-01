@@ -1,6 +1,5 @@
-/* 8번 에셋 — 레시피 앱 쇼케이스의 느낌을 웹으로 옮긴 판(3차).
-   연회색 캔버스 위에 뜬 판 두 장(하늘색 시작 판 · 흰 도구 판), 큰 세리프 제목, 알약 버튼, 테두리 없는 면, 아이콘 탭.
-   주황은 판마다 한 군데(시작 판의 주 버튼 / 도구 판의 켜진 탭). 라이트 고정. app.js·data는 그대로. */
+/* 8번 에셋 — 레시피 앱의 색·글꼴·모양(4차). 구조는 왼쪽 메뉴 줄 + 한 화면 작업 영역(입력 왼쪽 · 결과 오른쪽).
+   문서 전체는 스크롤하지 않는다. 주황은 켜진 메뉴 한 군데. 라이트 고정. app.js·data는 그대로. */
 @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Noto+Serif+KR:wght@700;900&display=swap");
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
 
@@ -20,31 +19,58 @@
   --h0:#F6F7FA; --h1:#DDE2EC; --h2:#BFC7D6; --h3:#98A2B6; --h4:#5A6478; --h5:#1C1C1E;
 }
 *{box-sizing:border-box}
-html{background:var(--canvas);scroll-behavior:smooth}
-body{margin:0;position:relative;overflow-x:hidden;background:var(--canvas);color:var(--ink);font:15px/1.6 var(--font-body);letter-spacing:.01em;word-break:keep-all;-webkit-font-smoothing:antialiased}
-.wrap{max-width:var(--w);margin:0 auto;padding:0 44px}
+html{background:var(--canvas)}
+body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.6 var(--font-body);letter-spacing:.01em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+/* ── 구조: 왼쪽 메뉴 줄 + 한 화면 작업 영역. 문서 전체는 스크롤하지 않고, 긴 목록만 제 칸 안에서 스크롤한다 ── */
+html,body{height:100%}
+body{display:grid;grid-template-columns:216px minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100vh;height:100dvh;overflow:hidden}
 
-/* 캔버스 장식: 점 격자 · 주황 점 · 먹색 점 (판 뒤로 반쯤 숨는다) */
-.deco{position:absolute;inset:0;pointer-events:none;z-index:0}
-.deco i{position:absolute;display:block}
-.dots{width:132px;height:210px;background-image:radial-gradient(var(--dot-grid) 7px,transparent 8px);background-size:37px 37px}
-.d1{left:calc(50% - var(--w)/2 - 84px);top:330px}
-.d2{left:calc(50% + var(--w)/2 - 60px);top:24px}
-.d3{left:calc(50% + var(--w)/2 - 48px);top:980px}
-.orb{width:40px;height:40px;border-radius:50%;background:var(--accent-dot)}
-.orb.ink{width:30px;height:30px;background:var(--ink)}
-.o1{left:calc(50% + var(--w)/2 - 150px);top:22px}
-.o2{left:calc(50% - var(--w)/2 - 64px);top:640px}
-
-/* 시작 판: 하늘색 면 한가운데 큰 세리프 제목 + 알약 버튼 둘 */
-.top{position:relative;z-index:1;padding:56px 24px 0}
-.hero{max-width:var(--w);margin:0 auto;background:var(--photo-cool);box-shadow:var(--shadow-screen);padding:84px 40px 40px;text-align:center}
-.eyebrow{margin:0 0 22px;font-size:12.5px;font-weight:700;letter-spacing:.14em;color:#3a3a3c}
-h1{margin:0;font-family:var(--font-display);font-weight:900;font-size:72px;line-height:1.1;letter-spacing:-.01em}
-.lead{margin:20px auto 0;max-width:600px;font-size:16.5px;letter-spacing:.02em;color:#3a3a3c}
+/* 메뉴 줄 */
+.rail{position:relative;display:flex;flex-direction:column;min-height:0;overflow:hidden;background:var(--photo-cool);padding:22px 0 14px}
+.rail::before{content:"";position:absolute;right:-14px;bottom:96px;width:96px;height:132px;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(255,255,255,.8) 5px,transparent 5.5px);background-size:25px 25px}
+.top{padding:0 20px}
+.eyebrow{margin:0 0 10px;font-size:10.5px;font-weight:700;letter-spacing:.08em;line-height:1.5;color:#3a3a3c}
+h1{margin:0;font-family:var(--font-display);font-weight:900;font-size:29px;line-height:1.18;letter-spacing:-.01em}
+.lead{margin:10px 0 0;font-size:12.5px;line-height:1.55;color:#3a3a3c}
 .lead b{font-weight:700;color:var(--ink)}
-.cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:40px}
-.basis{margin:56px 0 0;font-size:12.5px;color:#4f5560;letter-spacing:.02em}
+.tabs{display:flex;flex-direction:column;gap:2px;margin-top:20px;position:relative;z-index:1}
+.tabs button{appearance:none;border:0;background:none;display:flex;align-items:center;gap:10px;padding:11px 20px;position:relative;cursor:pointer;text-align:left;
+  font:600 14px var(--font-body);letter-spacing:.02em;color:#4f5a5e;white-space:nowrap}
+.tabs button > *{pointer-events:none}
+.tabs button i{font-size:22px;line-height:1}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);font-weight:700;background:var(--surface)}
+.tabs button[aria-selected="true"] i{color:var(--accent)}
+.tabs button[aria-selected="true"]::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--accent)}
+.about{margin-top:auto;padding:0 20px;position:relative;z-index:2}
+.basis{margin:0 0 8px;font-size:11px;line-height:1.5;color:#4f5a5e}
+.foot summary{cursor:pointer;font-size:11.5px;font-weight:700;color:var(--ink);list-style:none;text-decoration:underline;text-underline-offset:3px}
+.foot summary::-webkit-details-marker{display:none}
+.foot .pop{position:absolute;left:16px;bottom:34px;width:440px;max-height:70vh;overflow:auto;background:var(--surface);border-radius:var(--r-card);box-shadow:var(--shadow-screen),0 0 0 1px var(--line);padding:16px 20px;font-size:12.5px;color:var(--ink-soft)}
+.foot .pop p{margin:6px 0}
+.foot .pop b{color:var(--ink);margin-right:6px}
+.small{font-size:12px}
+
+/* 작업 영역: 캔버스 위의 흰 판 하나 */
+.screen{min-width:0;min-height:0;margin:14px;background:var(--surface);box-shadow:var(--shadow-screen);display:flex;flex-direction:column}
+.panel{flex:1;min-height:0;display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px 20px;padding:22px 26px 22px}
+.panel[hidden]{display:none}
+.panel.wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+.main.files{grid-column:1/-1;display:block}
+.main.files .grid td{padding-top:7px;padding-bottom:7px}
+.phead{grid-column:1/-1;position:relative}
+.side{min-height:0;overflow-y:auto;scrollbar-width:thin;padding-right:2px}
+.main{min-width:0;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin}
+.main.col{display:block;overflow-y:auto;scrollbar-width:thin}
+.main.col .tablewrap{overflow:visible}
+h2{margin:0 0 4px;font-family:var(--font-display);font-weight:900;font-size:30px;line-height:1.2;letter-spacing:-.01em;font-variant-numeric:lining-nums}
+h3{margin:18px 0 8px;font-family:var(--font-display);font-weight:900;font-size:19px;font-variant-numeric:lining-nums}
+.main.col > h3:first-child{margin-top:0}
+.desc{margin:0;color:var(--ink-2);max-width:980px;font-size:13.5px;line-height:1.55}
+.desc b{color:var(--ink)}
+.acts{position:absolute;right:0;top:0;margin:0;display:flex;gap:10px}
+.wide .desc{max-width:calc(100% - 500px)}
 
 /* 버튼: 알약. 주황(primary)은 시작 판에만 */
 .btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;height:56px;min-width:240px;padding:0 32px;border:0;border-radius:var(--r-pill);
@@ -56,25 +82,6 @@ h1{margin:0;font-family:var(--font-display);font-weight:900;font-size:72px;line-
 .btn.dark{background:var(--ink);color:#fff}
 .btn.sm{height:36px;min-width:0;padding:0 16px;font-size:12.5px;letter-spacing:.02em;box-shadow:inset 0 0 0 1px var(--dot-grid),0 4px 10px -6px rgba(60,70,100,.3)}
 .tabs button:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-
-/* 도구 판: 캔버스 위에 뜬 흰 판. 맨 위가 아이콘 탭 줄 */
-.screen{position:relative;z-index:1;max-width:var(--w);margin:72px auto 56px;background:var(--surface);box-shadow:var(--shadow-screen)}
-.tabs{position:sticky;top:0;z-index:5;background:var(--surface);box-shadow:0 12px 20px -18px rgba(60,70,100,.35)}
-.tabrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(112px,1fr);overflow-x:auto;scrollbar-width:none;padding:14px 16px 0}
-.tabs button{appearance:none;border:0;background:none;display:grid;justify-items:center;gap:5px;padding:6px 6px 14px;position:relative;cursor:pointer;
-  font:600 13px var(--font-body);letter-spacing:.03em;color:var(--ink-2);white-space:nowrap}
-.tabs button > *{pointer-events:none}
-.tabs button i{font-size:27px;line-height:1}
-.tabs button:hover{color:var(--ink)}
-.tabs button[aria-selected="true"]{color:var(--ink);font-weight:700}
-.tabs button[aria-selected="true"] i{color:var(--accent)}
-.tabs button[aria-selected="true"]::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:64px;height:3px;border-radius:2px;background:var(--accent)}
-
-main.wrap{padding-top:52px;padding-bottom:56px}
-h2{margin:0 0 8px;font-family:var(--font-display);font-weight:900;font-size:40px;line-height:1.15;letter-spacing:-.01em;font-variant-numeric:lining-nums}
-h3{margin:40px 0 12px;font-family:var(--font-display);font-weight:900;font-size:24px;font-variant-numeric:lining-nums}
-.desc{margin:0 0 28px;color:var(--ink-2);max-width:780px;font-size:15.5px;letter-spacing:.02em}
-.desc b{color:var(--ink)}
 
 /* 입력: 테두리 없는 옅은 면 위의 흰 알약 */
 .form{background:var(--panel);border-radius:var(--r-card);padding:24px;margin-bottom:24px}
@@ -167,45 +174,95 @@ a{color:var(--ink)}
 .foot b{color:var(--ink);margin-right:6px}
 .small{font-size:12px}
 
-@media (max-width:1300px){ .deco{display:none} }
-@media (max-width:1168px){ .top{padding:24px 16px 0} .screen{margin:32px 16px 40px} }
-@media (max-width:820px){
-  .hero{padding:56px 22px 28px}
-  h1{font-size:40px}
-  .lead{font-size:15px}
-  .cta{flex-direction:column;align-items:stretch;margin-top:32px}
-  .btn{min-width:0}
-  .basis{margin-top:36px}
-  h2{font-size:28px}
-  .wrap{padding:0 18px}
-  main.wrap{padding-top:32px;padding-bottom:36px}
-  .tabrow{grid-auto-columns:minmax(104px,1fr);padding:10px 6px 0}
-  .tabs button{font-size:12px}
-  .tabs button i{font-size:24px}
-  .form{padding:16px}
-  .dayrow{grid-template-columns:repeat(2,1fr)}
+
+/* ── 한 화면에 맞추는 치수 ── */
+.btn{height:44px;min-width:0;padding:0 22px;font-size:13px;letter-spacing:.06em}
+.form{padding:14px 14px 14px;margin-bottom:0}
+.row{gap:10px 10px}
+.row+.row,.box{margin-top:10px}
+.fld{gap:4px}
+.fld{min-width:0;flex:1 1 calc(50% - 5px)}
+.fld.grow{flex-basis:100%}
+select,input[type=text],input:not([type]),input[type=date],input[type=time]{width:100%;min-height:36px;padding:6px 12px;font-size:13.5px}
+.radio,.chk{font-size:12.5px;align-items:flex-start;line-height:1.4}
+.row.modes{gap:6px 12px}
+.radio input,.chk input{flex:none;margin-top:2px}
+.row.opts{flex-direction:column;align-items:stretch;gap:6px}
+.dayrow{grid-template-columns:1fr;gap:4px}
+.daycell{display:grid;grid-template-columns:minmax(0,1fr) 104px 104px;align-items:center;gap:5px;padding:3px 6px 3px 10px;border-radius:12px}
+.daycell b{margin:0;font-size:13.5px}
+.daycell input[type=time]{margin:0;min-height:30px;padding:2px 4px 2px 8px;font-size:12.5px}
+/* 좁은 입력 칸에서는 줄마다 [근무 종류][부터][까지]만 남긴다(설명은 위 안내문에 있다) */
+.shiftrow{display:grid;grid-template-columns:46px 0 1fr 0 1fr 0;align-items:center;gap:0 3px;font-size:0;margin:5px 0;flex-wrap:nowrap}
+.shiftrow .tok{font-size:13px;min-width:0;padding:5px 0}
+.shiftrow input[type=time]{min-height:32px;font-size:12.5px;padding:2px 6px 2px 10px}
+.bar{width:56px}
+.dates{min-width:124px}
+.btn.sm{white-space:normal;height:auto;min-height:34px;padding:6px 12px;text-align:center;line-height:1.35;max-width:150px}
+.calstrip{margin:0 0 12px;gap:3px}
+.calstrip .d{padding:4px 0 5px;border-radius:9px;font-size:10.5px}
+.calstrip .d b{font-size:12.5px}
+.cards{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.card{min-height:0;padding:13px 16px 12px}
+.card .v{font-size:25px}
+.card .v::after{margin:8px 0 7px;width:24px}
+.card .k{font-size:13px}
+.card .s{font-size:11.5px;line-height:1.45}
+.main > .tablewrap,.main > #f-list{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+.grid{font-size:13.5px}
+.grid th,.grid td{padding:10px 9px}
+.grid thead th{position:sticky;top:0;background:var(--surface);z-index:1;box-shadow:inset 0 -1.5px 0 var(--ink);border-bottom:0}
+.nm{font-size:15px}
+.note{margin:8px 2px 0;font-size:11.5px;line-height:1.5}
+.pair{padding:14px 18px;margin-bottom:10px}
+.pair h4{font-size:17px}
+.heatpair{flex:1;min-height:0;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.heat{padding:14px 16px;display:flex;flex-direction:column;min-height:0}
+.heat h4{margin-bottom:6px;font-size:17px}
+.heat table{border-spacing:2px;font-size:12.5px;flex:1}
+.heat td{height:auto;padding:0 2px;line-height:1.25;border-radius:7px}
+.heat th{padding:0 2px;line-height:1.25}
+.heatpair{grid-auto-rows:minmax(0,1fr)}
+.legend{margin-top:6px;font-size:11.5px}
+.side #g-detail h3{font-size:15px;line-height:1.4;margin:14px 0 4px}
+.side #g-detail .grid{font-size:12.5px}
+.side #g-detail .grid td{padding:8px 4px}
+.side #g-detail .nm{font-size:13.5px}
+.rules{margin:0;font-size:13.5px}
+.rules li{margin:6px 0}
+
+@media (max-width:1420px){ body{grid-template-columns:196px minmax(0,1fr)} .top,.about{padding-left:16px;padding-right:16px} .tabs button{padding-left:16px;padding-right:10px;font-size:13.5px} h1{font-size:26px} .screen{margin:10px} .panel{grid-template-columns:324px minmax(0,1fr);padding-left:20px;padding-right:20px;column-gap:16px} .grid th,.grid td{padding-left:6px;padding-right:6px} .grid th{letter-spacing:.02em} .nm{font-size:14.5px} }
+@media (max-height:740px){ .rail .lead{display:none} .rail::before{display:none} .panel{padding:16px 22px;gap:10px 18px} h2{font-size:26px} .card{padding:10px 14px 9px} .card .v{font-size:22px} .card .v::after{margin:6px 0 5px} }
+
+/* 화면이 작으면(폭 1080 미만 또는 높이 560 미만) 한 화면 맞춤을 풀고 위아래로 흐르게 한다 */
+@media (max-width:1079px),(max-height:559px){
+  html,body{height:auto}
+  body{display:block;height:auto;overflow:visible}
+  .rail{padding-bottom:0;overflow:visible}
+  .main{overflow:visible}
+  .rail::before{display:none}
+  .tabs{flex-direction:row;overflow-x:auto;margin-top:14px;background:var(--surface)}
+  .tabs button[aria-selected="true"]::before{left:14px;right:14px;top:auto;bottom:0;width:auto;height:3px}
+  .about{padding:10px 20px 12px;background:var(--surface)}
+  .foot .pop{position:static;width:auto;max-height:none;box-shadow:none;padding:6px 0}
+  .screen{margin:12px;display:block}
+  .panel{display:block;padding:20px 16px}
+  .panel[hidden]{display:none}
+  .side,.main,.main.col{overflow:visible;margin-top:14px}
+  .acts{position:static;margin-top:12px;flex-wrap:wrap}
+  .wide .desc{max-width:none}
+  .main > .tablewrap,.main > #f-list{overflow-x:auto;overflow-y:visible}
+  .heat td{height:26px}
+  h2{font-size:26px}
+}
+@media (max-width:560px){
   .calstrip{grid-template-columns:repeat(11,1fr)}
-  .fld{min-width:calc(50% - 8px)}
-  .cards{grid-template-columns:repeat(2,1fr);gap:10px}
-  .card{min-height:140px;padding:16px}
-  .card .v{font-size:28px}
-  .grid{font-size:13px}
+  .cards{grid-template-columns:repeat(2,1fr)}
   .heatpair{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .btn{transition:none} }
+@media (prefers-reduced-motion:reduce){ .btn{transition:none} }
 
-/* 기획서 그림 캡처용: 주소 뒤 &bare=1 */
-.bare .top,.bare .foot,.bare .desc,.bare .deco{display:none}
-.bare .screen{max-width:none;margin:0;box-shadow:none}
-.bare .tabs{position:static;box-shadow:none}
-.bare .tabrow{padding-top:8px}
-.bare .tabs button{display:flex;justify-content:center;align-items:center;gap:8px;padding:8px 6px 12px}
-.bare .tabs button i{font-size:21px}
-.bare main.wrap{padding-top:22px;padding-bottom:28px}
-.bare h2{margin-bottom:18px;font-size:34px}
-.bare .card{min-height:0;padding:16px 20px}
-.bare .card .v::after{margin:9px 0 8px}
-.bare .form{padding:18px 22px;margin-bottom:18px}
-.bare .calstrip{margin-bottom:18px}
-.bare .card .v{font-size:32px}
-.bare .cards{margin-bottom:20px}
+/* 기획서 그림 캡처용: 주소 뒤 &bare=1 — 메뉴 줄과 설명문을 빼고 작업 영역만 */
+.bare{grid-template-columns:minmax(0,1fr)}
+.bare .rail,.bare .desc{display:none}
+.bare .screen{margin:0;box-shadow:none}
