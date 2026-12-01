@@ -302,3 +302,32 @@ h1{text-wrap:balance}
 #p2{grid-template-columns:250px minmax(0,1fr)}
 #p2 .fld{flex-basis:100%}
 #b-table th:last-child,#b-table td:last-child{padding-right:6px}
+
+/* ── 7차: 입력 칸을 단순하게 — 상자·알약 테두리를 걷고, 옅은 면의 칸과 가는 줄만 ── */
+.form{background:none;padding:0;border-radius:0}
+.side{padding-right:20px;border-right:1px solid var(--line)}
+.panel{column-gap:24px}
+.fld{font-size:12.5px;color:var(--ink-2);gap:6px}
+select,input[type=text],input:not([type]),input[type=date],input[type=time]{border:1px solid transparent;background:var(--canvas);border-radius:10px;min-height:38px;padding:6px 12px}
+select:hover,input:hover{border-color:var(--dot-grid)}
+select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+input[type=time]::-webkit-calendar-picker-indicator{display:none}
+.row.modes{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:18px;padding:3px;background:var(--canvas);border-radius:10px}
+.row.modes .radio{justify-content:center;align-items:center;padding:7px 0;border-radius:8px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.row.modes .radio input{position:absolute;opacity:0;pointer-events:none}
+.row.modes .radio:has(input:checked){background:var(--surface);color:var(--accent-deep);font-weight:600;box-shadow:0 1px 4px rgb(80 50 160 / 14%)}
+.row.modes .radio:has(input:focus-visible){outline:2px solid var(--accent)}
+.box{margin-top:8px;padding-top:0}
+.dayrow{gap:0}
+.daycell{background:none;border-radius:0;padding:5px 0;grid-template-columns:minmax(0,1fr) 84px 84px;gap:6px;border-bottom:1px solid var(--line)}
+.daycell:last-child{border-bottom:0}
+.daycell b{font-weight:500;font-size:14px;gap:10px}
+.daycell input[type=time],.shiftrow input[type=time]{min-height:30px;padding:2px 0;text-align:center;border-radius:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.shiftrow{grid-template-columns:40px 0 1fr 0 1fr 0;gap:0 6px;margin:6px 0}
+.shiftrow .tok{background:var(--acc-soft);color:var(--accent-deep);border-radius:8px;font-weight:600}
+.hint{font-size:12.5px;color:var(--ink-2);margin:10px 0 6px}
+.row.opts{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);gap:9px}
+.chk{font-size:13.5px;color:var(--ink-soft);align-items:center}
+.radio input,.chk input{margin-top:0}
+#p2 .side,#p1 .side,#p3 .side{border-right:1px solid var(--line)}
+@media (max-width:1079px),(max-height:559px){ .side{border-right:0;padding-right:0} }

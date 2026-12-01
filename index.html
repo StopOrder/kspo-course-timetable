@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>내 시간표로 고르는 강좌 — 한국체육산업개발 스포츠센터 강좌 한 벌</title>
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <aside class="rail">
@@ -51,14 +51,14 @@
         <select id="a-sport"></select></label>
       <label class="fld"><span>정렬</span>
         <select id="a-sort">
-          <option value="real">회당 실제 비용 낮은 순</option>
-          <option value="n">갈 수 있는 횟수 많은 순</option>
-          <option value="rate">갈 수 있는 비율 높은 순</option>
+          <option value="real">회당 비용 낮은 순</option>
+          <option value="n">횟수 많은 순</option>
+          <option value="rate">비율 높은 순</option>
         </select></label>
     </div>
     <div class="row modes">
-      <label class="radio"><input type="radio" name="a-mode" value="week" checked> 요일·시간대로 입력</label>
-      <label class="radio"><input type="radio" name="a-mode" value="shift"> 교대 근무 패턴으로 입력</label>
+      <label class="radio"><input type="radio" name="a-mode" value="week" checked> 요일·시간대</label>
+      <label class="radio"><input type="radio" name="a-mode" value="shift"> 교대 근무</label>
     </div>
     <div id="a-week" class="box"></div>
     <div id="a-shift" class="box" hidden>
