@@ -133,7 +133,7 @@ table.grid{border-collapse:collapse;width:100%;font-size:14px}
 
 .pair{background:var(--panel);border-radius:var(--r-card);padding:22px 24px;margin-bottom:14px}
 .pair h4{margin:0 0 2px;font-family:var(--font-display);font-weight:900;font-size:20px;font-variant-numeric:lining-nums}
-.pair .meta{color:var(--ink-soft)}
+.pair .meta,.heat .meta{color:var(--ink-soft)}
 .pair ul{margin:12px 0 0;padding:0;list-style:none}
 .pair li{display:flex;flex-wrap:wrap;gap:4px 14px;padding:10px 0;border-top:1px solid #E1E5EC;font-size:14px}
 .pair li span.t{min-width:120px;font-weight:700;font-variant-numeric:tabular-nums}
