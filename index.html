@@ -4,25 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>내 시간표로 고르는 강좌 — 한국체육산업개발 스포츠센터 강좌 한 벌</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
+<div class="deco" aria-hidden="true"><i class="dots d1"></i><i class="dots d2"></i><i class="dots d3"></i><i class="orb o1"></i><i class="orb ink o2"></i></div>
+
 <header class="top">
-  <div class="wrap">
+  <div class="hero">
     <p class="eyebrow">한국체육산업개발 공공데이터 활용 사례 · 시연 화면</p>
     <h1>내 시간표로 고르는 강좌</h1>
     <p class="lead">올림픽수영장·일산·분당 스포츠센터의 강좌정보 파일을 한 벌로 맞춰, 내 근무표와 우리 가족 시간표로 <b>실제로 다닐 수 있는 반</b>을 가려냅니다.</p>
+    <div class="cta">
+      <button type="button" class="btn primary" id="go-start">강좌 고르기</button>
+      <button type="button" class="btn" id="go-data">데이터 한 벌 보기</button>
+    </div>
     <p class="basis" id="basis"></p>
   </div>
 </header>
 
+<div class="screen" id="tool">
 <nav class="tabs" role="tablist">
-  <div class="wrap tabrow">
-    <button role="tab" data-tab="0">① 갈 수 있는 횟수</button>
-    <button role="tab" data-tab="1">② 가족 동시 수강</button>
-    <button role="tab" data-tab="2">③ 처음 시작하는 반</button>
-    <button role="tab" data-tab="3">④ 편성 격자</button>
-    <button role="tab" data-tab="4">⑤ 데이터 한 벌</button>
+  <div class="tabrow">
+    <button role="tab" data-tab="0"><i class="ph ph-calendar-check"></i><span>① 갈 수 있는 횟수</span></button>
+    <button role="tab" data-tab="1"><i class="ph ph-users-three"></i><span>② 가족 동시 수강</span></button>
+    <button role="tab" data-tab="2"><i class="ph ph-flag-pennant"></i><span>③ 처음 시작하는 반</span></button>
+    <button role="tab" data-tab="3"><i class="ph ph-grid-four"></i><span>④ 편성 격자</span></button>
+    <button role="tab" data-tab="4"><i class="ph ph-database"></i><span>⑤ 데이터 한 벌</span></button>
   </div>
 </nav>
 
@@ -136,10 +144,11 @@
   <div class="tablewrap"><table class="grid" id="d-cols"></table></div>
   <h3>맞춤 규칙</h3>
   <ol class="rules" id="d-rules"></ol>
-  <p><a class="btn" href="data/courses.csv" download>맞춘 결과 내려받기 (CSV)</a> <a class="btn ghost" href="build_data.py">전처리 스크립트 보기</a></p>
+  <p><a class="btn dark" href="data/courses.csv" download>맞춘 결과 내려받기 (CSV)</a> <a class="btn" href="build_data.py">전처리 스크립트 보기</a></p>
 </section>
 
 </main>
+</div>
 
 <footer class="foot">
   <div class="wrap">
@@ -151,5 +160,16 @@
 
 <script src="data/courses.js"></script>
 <script src="app.js"></script>
+<script>
+  // 시작 판의 두 버튼: 도구 판으로 내려가기 / ⑤ 탭 열고 내려가기 (계산과 무관)
+  (function () {
+    var tool = document.getElementById('tool');
+    function go() { tool.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    document.getElementById('go-start').addEventListener('click', go);
+    document.getElementById('go-data').addEventListener('click', function () {
+      document.querySelector('.tabs button[data-tab="4"]').click(); go();
+    });
+  })();
+</script>
 </body>
 </html>
