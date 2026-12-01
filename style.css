@@ -1,14 +1,13 @@
 /* 7번 에셋 — 연상 영단어(yeondan-voca)의 색·글꼴·모양(5차). 원안의 보라 그라데이션 바탕은 쓰지 않고 바탕은 흰색.
    구조는 4차 그대로: 왼쪽 메뉴 줄 + 한 화면 작업 영역. 보라는 켜진 메뉴·주 버튼·편성 격자. 라이트 고정. app.js·data는 그대로. */
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap");
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
 
 :root{
   color-scheme:light;
   --canvas:#F3F0FA; --surface:#FFFFFF; --ink:#1E1B3A; --ink-2:#6B6885; --ink-3:#8A87A0; --ink-soft:#55526E;
   --accent:#8B5CF6; --accent-deep:#5B3CC4; --acc-soft:#F1EBFF; --dot-grid:#DDD8EC; --photo-cool:#F1EBFF;
   --panel:#F8F6FD; --line:#ECE9F5;
-  --font-body:"Poppins","Pretendard Variable","Pretendard","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --font-body:"Pretendard Variable","Pretendard","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --font-display:var(--font-body);
   --r-pill:999px; --r-card:22px;
   --shadow-screen:0 6px 24px rgb(80 50 160 / 10%);
@@ -262,3 +261,44 @@ select,input[type=text],input:not([type]),input[type=date],input[type=time]{widt
 .bare{grid-template-columns:minmax(0,1fr)}
 .bare .rail,.bare .desc{display:none}
 .bare .screen{margin:0;box-shadow:none}
+
+/* ── 6차: 글꼴은 Pretendard 하나, 글은 줄이고 여백은 넓힌다 ── */
+body{font-size:15px;letter-spacing:-.005em}
+h1{font-size:24px;font-weight:700;letter-spacing:-.025em}
+h2{font-weight:700;letter-spacing:-.025em}
+.eyebrow{font-weight:600;letter-spacing:0;font-size:12px;color:var(--ink-2);margin-bottom:8px}
+.tabs{margin-top:28px;gap:4px}
+.tabs button{font-weight:500;font-size:14.5px;letter-spacing:-.01em;padding-top:12px;padding-bottom:12px}
+.tabs button[aria-selected="true"]{font-weight:600}
+.foot summary{font-weight:500;color:var(--ink-2)}
+.foot .pop .basis{font-size:12.5px;color:var(--ink-soft)}
+.desc{font-size:14.5px}
+.dates{display:none}
+.grid{font-size:14.5px}
+.grid th{font-size:12.5px;font-weight:500;letter-spacing:0;color:var(--ink-2)}
+.grid th,.grid td{padding-top:14px;padding-bottom:14px}
+.grid td.strong{font-size:16.5px;font-weight:700}
+.nm{font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+.meta{font-size:13px;margin-top:2px}
+.fld{font-weight:500;letter-spacing:0;font-size:13px}
+.radio,.chk{font-size:13.5px}
+.daycell b{font-weight:500}
+.card .v{font-size:27px;font-weight:700}
+.card .k{font-weight:600;font-size:13.5px}
+.card .s{font-size:12.5px;color:var(--ink-2)}
+.calstrip .d b{font-weight:600}
+.pair h4,.heat h4,h3{font-weight:700;letter-spacing:-.02em}
+.heat td{font-weight:500}
+.btn{font-weight:600}
+details.more{flex:none;margin-top:8px}
+details.more summary{cursor:pointer;font-size:12.5px;color:var(--ink-2);list-style:none;text-decoration:underline;text-underline-offset:3px;width:max-content}
+details.more summary::-webkit-details-marker{display:none}
+details.more .note{margin:6px 0 0;font-size:12.5px;line-height:1.6;max-height:96px;overflow:auto}
+@media (max-width:1420px){ .grid th,.grid td{padding-left:8px;padding-right:8px} }
+@media (max-height:740px){ .grid th,.grid td{padding-top:10px;padding-bottom:10px} .tabs{margin-top:18px} }
+h1{text-wrap:balance}
+.grid td:has(.bar){white-space:nowrap}
+.btn.sm{max-width:112px;font-size:12px;padding:6px 10px;font-weight:500}
+#p2{grid-template-columns:250px minmax(0,1fr)}
+#p2 .fld{flex-basis:100%}
+#b-table th:last-child,#b-table td:last-child{padding-right:6px}
